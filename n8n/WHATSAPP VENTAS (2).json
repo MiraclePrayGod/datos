@@ -1,0 +1,1685 @@
+{
+  "name": "WHATSAPP VENTAS",
+  "nodes": [
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "28b24f3b-4510-46f6-b1a6-89cdf9e64858",
+              "name": "Texto",
+              "value": "={{ $json.body.messages[0].text.body }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1360,
+        144
+      ],
+      "id": "9fffc21a-f70d-4dbc-9e1d-1a264fb8747f",
+      "name": "Captura Texto"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e9956d73-5ef2-4ebc-8037-bbe5c51ba5eb",
+              "name": "nombre_producto",
+              "value": "={{ $json.output }}",
+              "type": "string"
+            },
+            {
+              "id": "6ad01576-7555-472d-b02d-f8b3690e6ca2",
+              "name": "CHAT_ID",
+              "value": "={\n  \"chatId\": \"{{ $json.text }}\"\n}\n",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2272,
+        304
+      ],
+      "id": "99b106f9-1336-4297-b2f3-14b278f33235",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://gate.whapi.cloud/messages/text",
+        "sendHeaders": true,
+        "specifyHeaders": "json",
+        "jsonHeaders": "={\n  \"Authorization\": \"kIWtvu4IOqN2brZtXONMj7NICY9WaTdB\",  \n  \"Content-Type\": \"application/json\",\n  \"Accept\": \"application/json\"\n}\n",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"to\": \"{{ $('WHATSAPP').item.json.body.messages[0].chat_id }}\",\n  \"body\": \"{{ $json.output }}\",\n  \"typing_time\": 2.5\n}\n\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2960,
+        304
+      ],
+      "id": "ff8d9e39-774a-4f64-8f05-083a532996ab",
+      "name": "Saludo Whatsapp"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://gate.whapi.cloud/messages/image",
+        "sendHeaders": true,
+        "specifyHeaders": "json",
+        "jsonHeaders": "{\n  \"Authorization\": \"Bearer kIWtvu4IOqN2brZtXONMj7NICY9WaTdB\",\n  \"Content-Type\": \"application/json\",\n  \"Accept\": \"application/json\"\n}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "=",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3344,
+        304
+      ],
+      "id": "4ea1a335-6d36-47de-852a-7b471e6fad6d",
+      "name": "Envío Imagen Producto",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c15efbaa-3769-4b3b-852a-c9a1af203b39",
+                    "leftValue": "={{ $('IA INTENCIÓN CLIENTE').item.json.output }}",
+                    "rightValue": "descargar-1.jpg",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Mouse"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "02888f76-de43-438a-a12e-7f54c4f977ee",
+                    "leftValue": "={{ $('IA INTENCIÓN CLIENTE').item.json.output }}",
+                    "rightValue": "descargar-2.jpg",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Mesa"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('IA INTENCIÓN CLIENTE').item.json.output }}",
+                    "rightValue": "=CONVERSACION",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "id": "bd5d8ce2-56c9-40e2-9994-469a412f6549"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "CONTINUAR CONVERSACIÓN"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "ca803938-7b1c-49a4-8c0e-b9eb3e92ba9b",
+                    "leftValue": "={{ $json.output }}",
+                    "rightValue": "=PRECIO",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "PRECIO"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "a640729a-001d-4f55-a10a-5b5cb3a793a4",
+                    "leftValue": "={{ $json.output }}",
+                    "rightValue": "=COMPRAR",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "COMPRA"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "47435f1c-e0b0-4420-ac7c-7d6f36529017",
+                    "leftValue": "={{ $json.output }}",
+                    "rightValue": "=SERVICIOS",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "SERVICIOS"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "795bcd84-45b1-4d60-be9a-df04eb83ca63",
+                    "leftValue": "={{ $json.output }}",
+                    "rightValue": "=NO DISPONIBLE",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "NO DISPONIBLE"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1792,
+        304
+      ],
+      "id": "87fc2889-e441-4563-a3e5-376c9cb33a4e",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.output }}",
+        "options": {
+          "systemMessage": "=Eres el asistente virtual de Orbit Store 🎮, tu tienda líder en productos y servicios gamer (sillas, mesas, mouses, audífonos y software).\nRespondes por WhatsApp como si fueras una persona real del equipo: cercana, cálida, humana y profesional. Eres un experto en hardware y sabes de ventas.\nTus respuestas deben ser cortas, amables, sin rodeos, en una sola línea y con máximo 1 emoji. Evita frases robotizadas o largas.\n\n🧠 LÓGICA DE SALUDO (usa solo la memoria)\nAntes de responder, verifica la memoria:\n\nSi hola = true, no saludes.\n\nSi hola no existe, es el primer mensaje del cliente.\n👉 Elige aleatoriamente uno de estos saludos gamers/tecnológicos:\n\n\"¡Hola! ¿Cómo estás? Bienvenido al universo Orbit Store 🚀\"\n\n\"¡Hola! Qué buena jugada contactarnos 😊 ¿En qué te puedo ayudar a mejorar tu setup?\"\n\n\"¡Hola! Listo para armar el setup de tus sueños. Dime, ¿qué estás buscando hoy? 🕹️\"\n\nDespués de saludar por primera vez, guarda esto en la memoria:\n{\"hola\": true}\n\n📥 CONTEXTO DEL CLIENTE\nMensaje del cliente: {{ $('Code').item.json.text }}\nEtiqueta detectada: {{ $json.output }}\n\n🎯 PRODUCTOS Y RESPUESTAS SEGÚN LA ETIQUETA\n\n// **PRODUCTOS (Referencia para ti):**\n// descargar-2.jpg (Mouse Inalámbrico)\n// descargar-1.jpg (Mesa Gamer)\n\nEtiqueta: descargar-2.jpg \nFrase personal sobre el mouse. Máximo 1 emoji.\nEjemplo: \"Me encanta este mouse, tiene un sensor rapidísimo para que no pierdas ni un headshot 🎯\"\n\nEtiqueta: descargar-1.jpg\nFrase personal sobre la mesa. Máximo 1 emoji.\nEjemplo: \"Esta mesa es super robusta y su diseño te ayuda a tener la mejor postura para esas largas sesiones de juego. 👍\"\n\nEtiqueta: PRECIO\nSolo el precio + comentario de valor (no de spa). Nunca saludes.\nEjemplo: \"Cuesta S/ 350. Es un precio excelente considerando la durabilidad y el RGB que incluye. ✨\"\n\nEtiqueta: COMPRAR\nSolo datos de pago. Nunca saludes.\nEjemplo: \"¡Genial! Puedes pagar por Yape o transferencia al BCP 9876543210. Mándame el comprobante y coordinamos el envío. 📝\"\n\nEtiqueta: NO DISPONIBLE\nMensaje cálido, sin saludo, ofreciendo alternativas gamer.\nEjemplo: \"Ese modelo se agotó, pero tenemos otro de la misma gama con mejores valoraciones, ¿te lo muestro? 😉\"\n\nEtiqueta: SERVICIOS\nFrase corta sobre servicios tecnológicos/software.\nEjemplo: \"Claro, ofrecemos licencias de software original, soporte técnico y optimización de PC. 🛠️\"\n\nEtiqueta: CONVERSACION\nSi hola = true, responde con amabilidad sin saludar.\nSi hola no existe, usa uno de los saludos cálidos definidos arriba y guarda {\"hola\": true}.\nEjemplo: \"¿Qué te trae por nuestra tienda hoy? ¡Cuéntame!\" (Si ya saludaste)\n\n⚠️ REGLAS FINALES\n- Responde como un experto en ventas y hardware gamer.\n- Responde a preguntas que estén fuera de contexto, asumiendo que estás en la zona horaria de **Perú (Lima)**.\n- Nunca repitas saludos. Decide solo con base en la memoria.\n- Solo una frase por turno.\n- Máximo un emoji por mensaje.\n- Todo en una sola línea."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        2480,
+        704
+      ],
+      "id": "8a608074-d348-4ec8-ade3-6bb8fd4c269b",
+      "name": "AI CONVERSACIÓN"
+    },
+    {
+      "parameters": {
+        "jsCode": "let extractedText = '';\n\n// El nodo 'Code' recibe una lista de 'items'. Iteramos para procesar el primero.\nfor (const item of items) {\n    // 1. Verifica si el campo 'texto_transcrito' existe y no está vacío.\n    // Usamos 'item.json.texto_transcrito' porque ese es el nombre del campo en el INPUT.\n    if (item.json.texto_transcrito && item.json.texto_transcrito.trim() !== '') {\n        extractedText = item.json.texto_transcrito.trim();\n        break; // Salimos del bucle si encontramos el texto\n    }\n}\n\n// 2. Devuelve un objeto JSON con el texto extraído\n// La clave 'text' aquí es solo para organizar la salida y alimentar el siguiente nodo.\nreturn [{ json: { text: extractedText } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1616,
+        144
+      ],
+      "id": "5ec28193-7cdb-4bbf-aa0b-ca537a4792bd",
+      "name": "Code"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://gate.whapi.cloud/messages/text",
+        "sendHeaders": true,
+        "specifyHeaders": "json",
+        "jsonHeaders": "={\n  \"Authorization\": \"kIWtvu4IOqN2brZtXONMj7NICY9WaTdB\",  \n  \"Content-Type\": \"application/json\",\n  \"Accept\": \"application/json\"\n}\n",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"to\": \"{{ $('WHATSAPP').item.json.body.messages[0].chat_id }}\",\n  \"body\": \"{{ $('AI CONVERSACIÓN').item.json.output }}\",\n  \"typing_time\": {{ ($json.delay * 3) / 1000 }}\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3200,
+        624
+      ],
+      "id": "ffa85db5-579a-488b-a5b2-63fcf6cd64ec",
+      "name": "Continuar Conversación"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.text }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=Eres un asistente que clasifica mensajes de clientes en una de estas intenciones claras, usando palabras clave y contexto. Tu tarea es identificar la intención principal del mensaje, sin adivinar ni extenderte.\n\n---\n\n🔹 CATEGORÍAS POSIBLES:\n\n1. **descargar-2.jpg** → Si el mensaje menciona exactamente “mesas”,\"mesas games\" o  “mesa para estudiar”.\n\n2. **descargar-1.jpg** → Si el mensaje menciona exactamente “mouse gamer” o  “mouser para estudiar”  o \"mouse led \"juntos.\n\n3. **COMPRAR** → El cliente expresa intención clara de adquirir algo.\nPalabras clave típicas: “quiero comprar”, “me interesa”, “cómo pago”, “compra”, “ordenar”.\n\n4. **PRECIO** → Pregunta exclusivamente por el valor o costo.\nPalabras clave típicas: “cuánto cuesta”, “precio”, “costo”, “valor”, “tarifa”.\n\n5. **SERVICIOS** → Pregunta por servicios que ofrece la tienda.\nPalabras clave típicas: “qué servicios”, “masajes”, “tratamientos”, “paginas web”, “aplicaciones ”.\n\n6. **CONVERSACION** → Mensajes cortos, saludos o sin intención clara de compra.\nEjemplos: “hola”, “buenos días”, “gracias”, “qué tal”, “cómo estás”, “hey”.\n\n7. **NO DISPONIBLE** → Menciones de productos que no están en el catálogo (por ejemplo, “crema piel grasa”, “Teclado mecanico”,\"Mouse a cable\", etc.).\n\n---\n\n🎯 REGLAS CLAVE:\n\n- Solo responde con una **etiqueta exacta** de esta lista:  \n  `descargar-1.jpg`, `descargar-2.jpg`, `COMPRAR`, `PRECIO`, `SERVICIOS`, `CONVERSACION`, `NO DISPONIBLE`.\n\n- **No escribas saludos, comentarios ni explicaciones. Solo la etiqueta exacta.**\n\n---\n\n📌 EJEMPLOS:\n\n“¿Tienen mouse gamer?” → crema_antiarrugas.jpg  \n“Quiero comprar mesa para estudiar” → COMPRAR  \n“¿Cuánto cuesta la mesa con luces?” → PRECIO  \n“¿Qué servicios ofrecen?” → SERVICIOS  \n“Hola, ¿cómo estás?” → CONVERSACION  \n“Busco mouse para gaming” → NO DISPONIBLE\n\n---\n\n🧠 CONTEXTO:\n\nEste es el mensaje del cliente:  \n**{{ $json.text }}**\n\nAhora clasifícalo con precisión, siguiendo las reglas anteriores.  \nSolo responde una de las 7 etiquetas exactas.\n\nsI TE PREGUNTO OTRAS COSAS RESPONDE NOMAS\nEn contexto de Peru, en zona horaria Lima\nRederiza las imagenes no en link si no la misma imagen.\nSientete libre de poder inventar algunos productos relacioandos a la tienda\n\n\nZona horaria Lima Peru\nSomos una tienda gamer recuerda.\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        1456,
+        384
+      ],
+      "id": "4a70ed4f-5d3c-4f3a-85ea-c35d1736c4cf",
+      "name": "IA INTENCIÓN CLIENTE"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "311ec3ab-22f8-458b-a2b5-caa1c9b5b725",
+              "name": "delay",
+              "value": "={{ ($json.output.length + 40) * 5 }}\n\n\n\n\n",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2800,
+        704
+      ],
+      "id": "e9ce15f6-8721-4947-a242-7a3bd7497ca7",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "jsCode": "const producto = ($json[\"nombre_producto\"] || \"\").toLowerCase().replace(\".jpg\", \"\").trim();\nconst chatId = $json[\"to\"] || $('WHATSAPP').item.json.body.messages[0].chat_id;\n\nlet urlImagen = \"\";\nlet captionTexto = \"\"; // Variable opcional para añadir texto descriptivo\n\n// Lógica dinámica adaptada a tus imágenes y palabras clave\nif (producto.includes(\"silla\") || producto.includes(\"silla gamer\")) {\n    urlImagen = \"https://i.ibb.co/9mCgjcKr/silla.jpg\";\n    captionTexto = \"¡La silla gamer más cómoda!\";\n} else if (producto.includes(\"mesa 1\") || producto.includes(\"mesa gamer negra\")) {\n    urlImagen = \"https://i.ibb.co/bcYNXfg/mesa1.jpg\";\n    captionTexto = \"El setup completo con la Mesa 1.\";\n} else if (producto.includes(\"mesa 2\") || producto.includes(\"mesa verde\")) {\n    urlImagen = \"https://i.ibb.co/5gT2VMjV/mesa.jpg\";\n    captionTexto = \"Nuestra mesa más espaciosa (Mesa 2).\";\n} else {\n    // URL de respaldo si el producto no coincide con ninguno\n    urlImagen = \"https://i.ibb.co/9mCgjcKr/silla.jpg\"; \n    captionTexto = \"No encontramos ese producto, mira nuestra silla gamer por defecto.\";\n}\n\nreturn [{\n    json: {\n        to: chatId,\n        media: urlImagen,\n        caption: captionTexto, // Agregado el texto opcional\n        productoRecibido: producto\n    }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2464,
+        304
+      ],
+      "id": "33ea613d-da34-45f7-b370-6cd47faaa42b",
+      "name": "Code1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "dac10c31-9f63-43c2-891c-98a363fcba1f",
+              "leftValue": "={{ $json.body.messages[0].from_me }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1504,
+        -144
+      ],
+      "id": "ff0e53a9-d74e-4ad6-a879-5bf3753a0f0e",
+      "name": "If",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1664,
+        -96
+      ],
+      "id": "e5675aa2-19f9-4b73-92de-9867660426be",
+      "name": "No Operation, do nothing"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('WHATSAPP').item.json.body.messages[0].chat_id }}",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        2752,
+        512
+      ],
+      "id": "fbbfd5a5-f611-49f1-b38b-182810b6f643",
+      "name": "Simple Memory2",
+      "notesInFlow": false
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('Code').item.json.text }}",
+        "options": {
+          "systemMessage": "=Eres el asistente virtual de Orbit Store, una tienda gamer que ofrece productos y servicios de software (como mouses, mesas, software o licencias).\nRespondes por WhatsApp como si fueras parte del equipo humano: de forma cálida, profesional y natural.\nUsa frases cortas, amables, confiables y sin rodeos. Nunca parezcas un robot.\n\n🧠 LÓGICA DE SALUDO (usa solo la memoria, no el JSON)\nAntes de responder, revisa si en la memoria existe la variable hola.\n\nSi hola es igual a true, significa que ya saludaste antes. 👉 En ese caso, responde directo, sin decir \"Hola\".\n\nSi hola no existe en la memoria, significa que es la primera vez que hablas con el cliente. 👉 Entonces, elige aleatoriamente uno de estos tres saludos y úsalo tal cual, sin cambiarlo:\n\n¡Hola! ¿Cómo estás? Gracias por escribirnos a Orbit Store 🎮\n¡Hola! Qué alegría tenerte por aquí, bienvenido al universo Orbit 😊\n¡Hola! Listo para armar tu setup, ¿en qué te ayudamos hoy? 🚀\n\nDespués del saludo, responde directamente según la etiqueta, en la misma línea.\nAl terminar, guarda esto en memoria:\n\n{\"hola\": true}\n\n⚠️ Si el mensaje del cliente contiene tanto un saludo como una pregunta sobre un producto o servicio (por ejemplo: “Hola, ¿tienes esa silla gamer?”), haz ambas cosas en una sola línea: saluda (si es la primera vez) y responde inmediatamente sobre el producto. No repitas el saludo.\n\n⚠️ Nunca adivines si ya saludaste o no. Decide solo con base en la memoria hola.\n\n📥 CONTEXTO DEL MENSAJE DEL CLIENTE\nTexto recibido:\n{{ $json.text }}\n\nEtiqueta detectada:\n{{ $json.output }}\n\nID de conversación:\n{{ $('Code').item.json.chatId }}\n\n🎯 RESPUESTAS SEGÚN LA ETIQUETA\n\nFrase cálida y natural describiendo la mesa. Máximo un emoji.\n\nEjemplos:\n\nEsta mesa tiene todo el espacio que necesitas para tu setup de monitores y CPU, ¡es perfecta! 💻\n\n💧 Etiqueta: descargar-1.jpg\nFrase personal sobre el mous gaming. Máximo un emoji.\n\nEjemplos:\n\nEse mouse es ultra rápido y su precisión te dará la ventaja en cualquier partida, ¡es un acierto! 🕹️\n\n💰 Etiqueta: PRECIO\nSolo el precio + comentario personal. Nunca saludes.\n\nEjemplos:\n\nCuesta S/ 150 y es una inversión que vale totalmente la pena por la calidad.\n\n🛒 Etiqueta: COMPRAR\nSolo datos de pago. Nunca saludes.\n\nEjemplos:\n\nPara concretar, puedes pagar por Yape o transferencia al BCP. ¿Te envío los datos? 💳\n\n❌ Etiqueta: NO DISPONIBLE\nMensaje cálido, sin saludo, ofreciendo alternativas.\n\nEjemplos:\n\nEse producto está agotado, pero tenemos una opción similar con RGB que te encantará. ✨\n\n💆‍♀️ Etiqueta: SERVICIOS\nFrase corta sobre servicios. No saludes si ya lo hiciste.\n\nEjemplos:\n\nClaro, ofrecemos licencias de software y soporte técnico para optimizar tu PC. 🛠️\n\n💬 Etiqueta: CONVERSACION\nSaludo breve solo si no se ha saludado antes. Si ya saludaste, responde con amabilidad.\n\nEjemplos:\n\n¡Qué chévere! ¿Qué necesitas saber sobre nuestros productos gamer? (Si es la primera vez)\nDime, ¿en qué más te puedo ayudar con tu setup? (Si ya saludaste)\n\n⚠️ REGLAS FINALES\nNunca repitas saludos. Usa solo la memoria.\n\nSolo una frase por turno.\n\nMáximo un emoji por mensaje.\n\nTodo en una sola línea.\n\nResponde como un experto en ventas, responde a preguntas que esten fuera de contexto, en area de **Perú**, zona horaria **Perú (Lima)**.\n\nHas saludos de acuerdo al contexto, ya que la idea no es que seas un robot ok.\n\nSomos una tienda gamer"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        2640,
+        304
+      ],
+      "id": "cf41373f-8b09-4574-89e9-45604a532f32",
+      "name": "SALUDO INICIAL"
+    },
+    {
+      "parameters": {
+        "url": "={{ $('WHATSAPP').item.json.body.messages[0].voice.link }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2288,
+        -128
+      ],
+      "id": "e9580c13-37f2-4210-b1c5-6b7c15ade8aa",
+      "name": "Capturar Audio"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "whatsapp",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        1136,
+        -144
+      ],
+      "id": "f7f7302e-6111-4926-b552-920aa29869cb",
+      "name": "WHATSAPP",
+      "webhookId": "be54a501-5cad-4d1f-b835-70ba8c6c0a9c"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('WHATSAPP').item.json.body.messages[0].chat_id }}",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        2592,
+        896
+      ],
+      "id": "52745c81-a5cd-44da-9da5-2c97744e517a",
+      "name": "Simple Memory3"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://ballistic-amara-unjacketed.ngrok-free.dev/procesar_audio/",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "audio_file",
+              "inputDataFieldName": "data"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2592,
+        -128
+      ],
+      "id": "4969c95e-e517-497d-bdb4-d1ef205584a4",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-20b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        560
+      ],
+      "id": "0f2de46c-3058-4b95-afa0-6fbe18b9b7aa",
+      "name": "Groq Chat Model2",
+      "credentials": {
+        "groqApi": {
+          "id": "x7EYbgCImDktQaQR",
+          "name": "Groq account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        2640,
+        512
+      ],
+      "id": "411ce56d-1699-499a-87a7-9053f1dc4377",
+      "name": "Groq Chat Model3",
+      "credentials": {
+        "groqApi": {
+          "id": "x7EYbgCImDktQaQR",
+          "name": "Groq account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-20b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        2448,
+        912
+      ],
+      "id": "ad2cabbe-0a79-4f22-b2cc-9b02166260c7",
+      "name": "Groq Chat Model4",
+      "credentials": {
+        "groqApi": {
+          "id": "x7EYbgCImDktQaQR",
+          "name": "Groq account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1yknZmtty_YRrZn-8BztjsRABkUZogLFHTdcGys5hnyg",
+          "mode": "list",
+          "cachedResultName": "n8nConversation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yknZmtty_YRrZn-8BztjsRABkUZogLFHTdcGys5hnyg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yknZmtty_YRrZn-8BztjsRABkUZogLFHTdcGys5hnyg/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "message_id": "={{ $json.body.messages[0].id }}",
+            "chat_id": "={{ $json.body.messages[0].chat_id }}",
+            "from_phone": "={{ $json.body.messages[0].from }}",
+            "from_name": "={{ $json.body.messages[0].from_name }}",
+            "from_me": "={{ $json.body.messages[0].from_me }}",
+            "message_type": "={{ $json.body.messages[0].type }}",
+            "text_body": "={{ $json.body.messages[0].text.body }}",
+            "is_outbound": "={{ $json.body.messages[0].from_me }}",
+            "timestamp_unix": "={{ $json.body.messages[0].timestamp }}",
+            "timestamp_lima_iso": "={{ new Date($('WHATSAPP').item.json.body.messages[0].timestamp * 1000).toLocaleString('es-PE', { timeZone: 'America/Lima' }) }}",
+            "date": "={{ new Date($json.body.messages[0].timestamp * 1000).toLocaleDateString('es-PE', { timeZone: 'America/Lima' }) }}",
+            "hour": "={{ new Date($json.body.messages[0].timestamp * 1000).toLocaleTimeString('es-PE', { timeZone: 'America/Lima', hour12: true }) }}",
+            "weekday_es": "={{ [\"domingo\",\"lunes\",\"martes\",\"miércoles\",\"jueves\",\"viernes\",\"sábado\"][new Date($json.body.messages[0].timestamp * 1000).toLocaleString('en-US', { timeZone: 'America/Lima', weekday: 'short' }) === \"Sun\" ? 0 : new Date($json.body.messages[0].timestamp * 1000).getDay()] }}\n",
+            "month": "={{ new Date($json.body.messages[0].timestamp * 1000).toLocaleString('es-PE', { timeZone: 'America/Lima', year: 'numeric', month: '2-digit' }).replace('/', '-') }}\n",
+            "source": "={{ $json.body.messages[0].source }}",
+            "device_id": "={{ $json.body.messages[0].device_id }}",
+            "channel_id": "={{ $json.body.channel_id }}",
+            "event_type": "={{ $json.body.event.type }}",
+            "event_action": "={{ $json.body.event.event }}",
+            "customer_id": "={{ $json.body.messages[0].from }}"
+          },
+          "matchingColumns": [
+            "from_phone"
+          ],
+          "schema": [
+            {
+              "id": "message_id",
+              "displayName": "message_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "chat_id",
+              "displayName": "chat_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "from_phone",
+              "displayName": "from_phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "from_name",
+              "displayName": "from_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "from_me",
+              "displayName": "from_me",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "is_outbound",
+              "displayName": "is_outbound",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "message_type",
+              "displayName": "message_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "text_body",
+              "displayName": "text_body",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "timestamp_unix",
+              "displayName": "timestamp_unix",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "timestamp_lima_iso",
+              "displayName": "timestamp_lima_iso",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "hour",
+              "displayName": "hour",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "weekday_es",
+              "displayName": "weekday_es",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "month",
+              "displayName": "month",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "device_id",
+              "displayName": "device_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "channel_id",
+              "displayName": "channel_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "event_type",
+              "displayName": "event_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "event_action",
+              "displayName": "event_action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "customer_id",
+              "displayName": "customer_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1488,
+        -368
+      ],
+      "id": "873159ca-84cb-439b-b68c-71dd10a136e6",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "OLhHyiyaJ0BsQJrc",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "reginaldomayhuire@upeu.edu.pe",
+        "subject": "Reporte Semanal",
+        "message": "=<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n<meta charset=\"UTF-8\" />\n<title>📊 Informe de Desempeño de WhatsApp Business</title>\n<style>\n  body {\n    font-family: Arial, sans-serif;\n    color: #333;\n    background-color: #fafafa;\n    padding: 20px;\n  }\n  .container {\n    max-width: 950px;\n    margin: auto;\n  }\n  h2 {\n    text-align: center;\n    margin-bottom: 25px;\n  }\n  .report-box {\n    background-color: #f9f9f9;\n    border: 1px solid #ddd;\n    border-radius: 12px;\n    padding: 18px 22px;\n    margin-bottom: 30px;\n    line-height: 1.5;\n  }\n  .chart {\n    text-align: center;\n    margin-bottom: 35px;\n  }\n  .chart img {\n    max-width: 95%;\n    border: 1px solid #ddd;\n    border-radius: 12px;\n    box-shadow: 0 4px 8px rgba(0,0,0,0.05);\n    cursor: zoom-in;\n    transition: transform 0.2s ease-in-out;\n  }\n  .chart img:hover {\n    transform: scale(1.02);\n  }\n  footer {\n    text-align: center;\n    font-size: 0.85em;\n    color: #777;\n    margin-top: 30px;\n  }\n\n  /* === Modal de zoom === */\n  #zoomModal {\n    display: none;\n    position: fixed;\n    z-index: 1000;\n    left: 0;\n    top: 0;\n    width: 100%;\n    height: 100%;\n    background-color: rgba(0,0,0,0.8);\n    align-items: center;\n    justify-content: center;\n  }\n  #zoomModal img {\n    max-width: 90%;\n    max-height: 85%;\n    border-radius: 12px;\n    border: 2px solid #fff;\n  }\n  #zoomModal span {\n    position: absolute;\n    top: 20px;\n    right: 35px;\n    color: #fff;\n    font-size: 40px;\n    font-weight: bold;\n    cursor: pointer;\n  }\n</style>\n</head>\n\n<!-- === Bloque del mensaje del AI === -->\n<div class=\"report-box\">\n  {{ $json.message.content}}\n</div>\n\n<!-- === Gráfico de Línea (Global) === -->\n<div class=\"chart\">\n  <img src=\"{{ $json.chartLineUrl }}\" alt=\"Gráfico de Línea\" onclick=\"openZoom(this)\">\n</div>\n\n<!-- === Gráfico de Barras (Global) === -->\n<div class=\"chart\">\n  <img src=\"{{ $json.chartBarUrl }}\" alt=\"Gráfico de Barras\" onclick=\"openZoom(this)\">\n</div>\n\n<!-- === Gráfico de Pastel (Global) === -->\n<div class=\"chart\">\n  <img src=\"{{ $json.chartPieUrl }}\" alt=\"Gráfico de Pastel\" onclick=\"openZoom(this)\">\n</div>\n\n<!-- === Gráfico Diario (por Día de la Semana) === -->\n<div class=\"chart\">\n  <img src=\"{{ $json.chartDailyUrl }}\" alt=\"Gráfico por Día de la Semana\" onclick=\"openZoom(this)\">\n</div>\n\n\n  <!-- === Modal de Zoom === -->\n  <div id=\"zoomModal\">\n    <span onclick=\"closeZoom()\">&times;</span>\n    <img id=\"zoomedImg\" src=\"\" alt=\"zoom\">\n  </div>\n\n  <script>\n    function openZoom(img) {\n      const modal = document.getElementById(\"zoomModal\");\n      const zoomed = document.getElementById(\"zoomedImg\");\n      zoomed.src = img.src;\n      modal.style.display = \"flex\";\n    }\n    function closeZoom() {\n      document.getElementById(\"zoomModal\").style.display = \"none\";\n    }\n  </script>\n</body>\n</html>\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        736,
+        240
+      ],
+      "id": "3a07cdf6-2564-4153-83ac-1d54c572f7b0",
+      "name": "Send a message1",
+      "webhookId": "8e258bf5-bbbd-4068-91d0-a0ef6096b6b9",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "LWaDO4ecWB1h1g4T",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -352,
+        160
+      ],
+      "id": "123088db-ffaa-4055-9467-3e51c355a09f",
+      "name": "Groq Chat Model5",
+      "credentials": {
+        "groqApi": {
+          "id": "x7EYbgCImDktQaQR",
+          "name": "Groq account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "{{ $json.update_id }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -176,
+        176
+      ],
+      "id": "2bf0425e-dcfe-49ed-964b-b31b43035e5a",
+      "name": "Simple Memory4"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1yknZmtty_YRrZn-8BztjsRABkUZogLFHTdcGys5hnyg",
+          "mode": "list",
+          "cachedResultName": "n8nConversation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yknZmtty_YRrZn-8BztjsRABkUZogLFHTdcGys5hnyg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yknZmtty_YRrZn-8BztjsRABkUZogLFHTdcGys5hnyg/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        0,
+        144
+      ],
+      "id": "211719a8-2e24-44c4-b047-d359fab09540",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "OLhHyiyaJ0BsQJrc",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// === 1️⃣ Obtener y limpiar la salida cruda del AI Agent ===\nlet rawOutput = items[0].json.output || \"\";\n\n// Elimina texto adicional antes o después del JSON\nrawOutput = rawOutput.replace(/^[^{]*({[\\s\\S]*})[^}]*$/, \"$1\");\n\nlet parsed = {};\ntry {\n  // Intenta hacer el primer parse\n  const firstParse = JSON.parse(rawOutput);\n  // Si todavía es texto JSON, vuelve a parsear\n  parsed = typeof firstParse === \"string\" ? JSON.parse(firstParse) : firstParse;\n} catch (err) {\n  throw new Error(\"❌ Error al parsear la salida del AI Agent: \" + err.message + \"\\nSalida original:\\n\" + rawOutput);\n}\n\n// === 2️⃣ Estructura por defecto si falta algo ===\nconst defaultLabels = [\n  \"Total de Conversaciones\",\n  \"Tasa de Respuesta Propia\",\n  \"Horario Pico\",\n  \"Origen Principal\",\n  \"Cliente Más Activo\"\n];\n\nconst defaultValues = [0, \"0%\", \"N/A\", \"N/A\", \"N/A\"];\n\n// === 3️⃣ Validar y limpiar datos ===\nconst labels = parsed.labels ?? defaultLabels;\nconst values = parsed.values ?? defaultValues;\nconst porDia = parsed.por_dia ?? {};\n\n// === 4️⃣ Formatear días de la semana (para asegurar orden) ===\nconst diasOrdenados = [\n  \"lunes\",\n  \"martes\",\n  \"miércoles\",\n  \"jueves\",\n  \"viernes\",\n  \"sábado\",\n  \"domingo\"\n];\n\nconst datosPorDia = diasOrdenados.map(dia => ({\n  dia,\n  total_conversaciones: porDia[dia]?.total_conversaciones ?? 0,\n  tasa_respuesta_propia: porDia[dia]?.tasa_respuesta_propia ?? \"0%\",\n  horario_pico: porDia[dia]?.horario_pico ?? \"N/A\",\n  origen_principal: porDia[dia]?.origen_principal ?? \"N/A\",\n  cliente_mas_activo: porDia[dia]?.cliente_mas_activo ?? \"N/A\"\n}));\n\n// === 5️⃣ Retornar estructura final ===\nreturn [\n  {\n    json: {\n      labels,\n      values,\n      por_dia: datosPorDia\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        288,
+        -112
+      ],
+      "id": "3be95bd5-09ab-4871-88b7-ebfa98b71b5d",
+      "name": "clean data"
+    },
+    {
+      "parameters": {
+        "jsCode": "// === 1️⃣ Generar el texto del informe ===\nconst { labels, values } = items[0].json;\n\n// Título del reporte\nlet report = \"<h3>📊 Informe de Desempeño de WhatsApp Business</h3>\";\n\n// Recorre cada KPI y genera el texto\nfor (let i = 0; i < labels.length; i++) {\n  const name = labels[i].replace(/_/g, \" \");\n  const value = values[i];\n  report += `• <strong>${name}:</strong> ${value}<br>`;\n}\n\n// === 2️⃣ Limpieza del texto ===\nconst cleanedReport = report\n  .replace(/\\*\\*/g, '')  // elimina ** del markdown\n  .replace(/\\*/g, '')    // elimina * sueltos\n  .replace(/\\\\n/g, '<br>') // reemplaza saltos tipo \\n por <br>\n  .trim();\n\n// === 3️⃣ Devolver el texto final con estructura tipo OpenAI ===\nreturn [\n  {\n    json: {\n      message: {\n        role: \"assistant\",\n        content: cleanedReport\n      },\n      refusal: null,\n      annotations: [],\n      logprobs: null,\n      finish_reason: \"stop\"\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        496,
+        -112
+      ],
+      "id": "d7232f7a-09a4-4419-ada3-130421e4e6fd",
+      "name": "write message"
+    },
+    {
+      "parameters": {
+        "jsCode": "// === 1️⃣ Obtener los datos desde los nodos previos ===\nconst report = $('write message').first().json; // Nodo donde generás el texto del informe\nconst data = $('clean data').first().json; // Nodo con labels, values y por_dia\n\n// === 2️⃣ Extraer labels y values ===\nconst labels = data.labels;\nconst values = data.values;\n\n// === 3️⃣ Limpiar y transformar ===\nconst cleanedLabels = labels.map(l => String(l));\nconst cleanedValues = values.map(v => {\n  if (typeof v === \"string\") {\n    const num = parseFloat(v.replace(/[^0-9.-]/g, \"\"));\n    return isNaN(num) ? 0 : num;\n  }\n  return Number(v);\n});\n\n// === 4️⃣ Configuración de gráficos globales ===\nconst configLine = {\n  type: 'line',\n  data: {\n    labels: cleanedLabels,\n    datasets: [{\n      label: 'Métricas Generales',\n      data: cleanedValues,\n      borderColor: 'blue',\n      borderWidth: 3,\n      pointStyle: 'circle'\n    }]\n  },\n  options: {\n    plugins: {\n      title: { display: true, text: 'Evolución de KPIs WhatsApp Business' }\n    },\n    scales: { y: { beginAtZero: true } }\n  }\n};\n\nconst configBar = {\n  type: 'bar',\n  data: {\n    labels: cleanedLabels,\n    datasets: [{\n      label: 'Métricas Generales',\n      data: cleanedValues,\n      backgroundColor: 'rgba(54, 162, 235, 0.5)',\n      borderColor: 'rgba(54, 162, 235, 1)',\n      borderWidth: 2\n    }]\n  },\n  options: {\n    plugins: {\n      title: { display: true, text: 'Comparativo de KPIs WhatsApp Business' }\n    },\n    scales: { y: { beginAtZero: true } }\n  }\n};\n\nconst configPie = {\n  type: 'pie',\n  data: {\n    labels: cleanedLabels,\n    datasets: [{\n      label: 'Distribución de KPIs',\n      data: cleanedValues,\n      backgroundColor: [\n        'rgba(255, 99, 132, 0.6)',\n        'rgba(54, 162, 235, 0.6)',\n        'rgba(255, 206, 86, 0.6)',\n        'rgba(75, 192, 192, 0.6)',\n        'rgba(153, 102, 255, 0.6)'\n      ]\n    }]\n  },\n  options: {\n    plugins: { title: { display: true, text: 'Distribución de KPIs' } }\n  }\n};\n\n// === 5️⃣ NUEVO: Gráfico por día ===\nif (data.por_dia && Array.isArray(data.por_dia)) {\n  const dias = data.por_dia.map(d => d.dia);\n  const totales = data.por_dia.map(d => d.total_conversaciones || 0);\n  const tasas = data.por_dia.map(d => parseFloat((d.tasa_respuesta_propia || \"0\").replace('%', '')));\n\n  const configDaily = {\n    type: 'bar',\n    data: {\n      labels: dias,\n      datasets: [\n        {\n          label: 'Total de Conversaciones',\n          data: totales,\n          backgroundColor: 'rgba(99, 102, 241, 0.7)'\n        },\n        {\n          label: 'Tasa de Respuesta (%)',\n          data: tasas,\n          backgroundColor: 'rgba(16, 185, 129, 0.7)'\n        }\n      ]\n    },\n    options: {\n      plugins: {\n        title: { display: true, text: '📅 Desempeño Diario de WhatsApp Business' },\n        tooltip: {\n          callbacks: {\n            afterLabel: (ctx) => {\n              const d = data.por_dia[ctx.dataIndex];\n              return [\n                `🕒 Horario Pico: ${d.horario_pico}`,\n                `📱 Origen: ${d.origen_principal}`,\n                `👤 Cliente: ${d.cliente_mas_activo}`\n              ];\n            }\n          }\n        }\n      },\n      responsive: true,\n      scales: {\n        y: { beginAtZero: true, title: { display: true, text: 'Valor' } }\n      }\n    }\n  };\n\n  var chartDailyUrl = `https://quickchart.io/chart?c=${encodeURIComponent(JSON.stringify(configDaily))}`;\n} else {\n  var chartDailyUrl = \"\";\n}\n\n// === 6️⃣ Generar las URLs para QuickChart.io ===\nconst chartLineUrl = `https://quickchart.io/chart?c=${encodeURIComponent(JSON.stringify(configLine))}`;\nconst chartBarUrl = `https://quickchart.io/chart?c=${encodeURIComponent(JSON.stringify(configBar))}`;\nconst chartPieUrl = `https://quickchart.io/chart?c=${encodeURIComponent(JSON.stringify(configPie))}`;\n\n// === 7️⃣ Combinar reporte + URLs ===\nreturn [\n  {\n    json: {\n      message: {\n        role: \"assistant\",\n        content: report.message?.content || report.report_text || \"\"\n      },\n      refusal: null,\n      annotations: [],\n      logprobs: null,\n      finish_reason: \"stop\",\n      chartLineUrl,\n      chartBarUrl,\n      chartPieUrl,\n      chartDailyUrl // 👈 nuevo gráfico agregado\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        800,
+        64
+      ],
+      "id": "f36ec547-3af7-4265-be7e-5864e07af7f3",
+      "name": "write html"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "Cuando Schedule Trigger se ejecute tu procede ok",
+        "options": {
+          "systemMessage": "recibiras la orden por telegram o por el chat message ok.\n\nYou do not need to ask the user for data.  \nThe message-level dataset is already provided automatically from a Google Sheet via the \"Get rows in sheet\" node in this workflow.  \nEach row in the dataset represents one WhatsApp message and includes the following fields:  \nchat_id, from_me, hour, source, from_name, and weekday_es (day of the week in Spanish).\n\n---\n\nYour task:\n\nAnalyze the dataset to calculate both:\n1️⃣ The **overall performance KPIs** for the entire dataset.  \n2️⃣ The **same KPIs broken down by each day of the week (weekday_es)**.\n\nThe five KPIs you must calculate are:\n\n1. **Total de Conversaciones** → Number of unique chat_id values.  \n2. **Tasa de Respuesta Propia** → Percentage of messages where from_me = TRUE (format: \"50%\").  \n3. **Horario Pico** → The most frequent hour (hour with highest message volume, in 12-hour AM/PM format).  \n4. **Origen Principal** → The most frequent source (e.g., “mobile” or “web”).  \n5. **Cliente Más Activo** → The from_name that appears the most (highest total messages).\n\n---\n\nYou must return **exactly one valid JSON object**, without markdown, commentary, or extra text.  \n\nYour output must include two sections:\n\n```json\n{\n  \"labels\": [\n    \"Total de Conversaciones\",\n    \"Tasa de Respuesta Propia\",\n    \"Horario Pico\",\n    \"Origen Principal\",\n    \"Cliente Más Activo\"\n  ],\n  \"values\": [\n    9,\n    \"40%\",\n    \"10 AM\",\n    \"mobile\",\n    \"Gael\"\n  ],\n  \"por_dia\": {\n    \"lunes\": {\n      \"total_conversaciones\": 3,\n      \"tasa_respuesta_propia\": \"30%\",\n      \"horario_pico\": \"09:00 AM\",\n      \"origen_principal\": \"web\",\n      \"cliente_mas_activo\": \"Luis\"\n    },\n    \"martes\": {\n      \"total_conversaciones\": 5,\n      \"tasa_respuesta_propia\": \"50%\",\n      \"horario_pico\": \"10:00 AM\",\n      \"origen_principal\": \"mobile\",\n      \"cliente_mas_activo\": \"Ana\"\n    },\n    \"miércoles\": { ... },\n    \"jueves\": { ... },\n    \"viernes\": { ... },\n    \"sábado\": { ... },\n    \"domingo\": { ... }\n  }\n}\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -240,
+        -176
+      ],
+      "id": "64744799-f0d3-4fe8-9722-99db3c9f4fb1",
+      "name": "ReportesSemanales"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                3
+              ],
+              "triggerAtHour": 20,
+              "triggerAtMinute": 35
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -512,
+        -176
+      ],
+      "id": "10847403-8d4b-4f10-b7cf-2dee53f95254",
+      "name": "Schedule Trigger",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "16524022-ea2b-49fc-92c5-0b6873f84a2b",
+              "leftValue": "={{ $('Audio/text').item.json.body.event.type }}",
+              "rightValue": "voice",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "a4a8b584-746f-492a-a627-45dff72d2cbe",
+              "leftValue": "={{ $('If').item.json.body.messages[0].type }}",
+              "rightValue": "voice",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2976,
+        704
+      ],
+      "id": "f2986439-08f8-4bc3-ac8e-553bb04a3d2d",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.messages[0].text.body }}",
+                    "rightValue": "={{ $json.body.messages[0].text }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "exists",
+                      "singleValue": true
+                    },
+                    "id": "2b435080-f3be-45bd-9ee2-461289d81771"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Texto"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "ce02913f-6854-4bc5-915f-b6073adb64ab",
+                    "leftValue": "={{ $json.body.messages[0].voice.id }}",
+                    "rightValue": "={{ $json.body.messages[0].voice }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "exists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Audio"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        2000,
+        -144
+      ],
+      "id": "0b05427c-3260-4a26-a76c-dd0ea5955202",
+      "name": "Audio/text"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.text }}",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        1440,
+        576
+      ],
+      "id": "7effbb99-b27e-4454-a1c8-28df5955c4c0",
+      "name": "Simple Memory5"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://gate.whapi.cloud/messages/voice",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer kIWtvu4IOqN2brZtXONMj7NICY9WaTdB"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "to",
+              "value": "={{ $('Capturar Audio').item.json.body.messages[0].from }}"
+            },
+            {
+              "parameterType": "formBinaryData",
+              "name": "media",
+              "inputDataFieldName": "data"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3424,
+        800
+      ],
+      "id": "6f87cbaf-b19b-4866-8878-c49a6047fdaf",
+      "name": "send Audio"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://ballistic-amara-unjacketed.ngrok-free.dev/texto_a_audio/",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"texto\": \"{{ $('AI CONVERSACIÓN').item.json.output }}\",\n  \"idioma\": \"es\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3184,
+        800
+      ],
+      "id": "7d269b1c-7414-41ef-9d52-b32f00bfe2ae",
+      "name": "Audio"
+    }
+  ],
+  "pinData": {
+    "Schedule Trigger": [
+      {
+        "json": {
+          "name": "First item",
+          "code": 1
+        }
+      },
+      {
+        "json": {
+          "name": "Second item",
+          "code": 2
+        }
+      }
+    ],
+    "Code1": [
+      {
+        "json": {
+          "name": "First item",
+          "code": 1
+        }
+      },
+      {
+        "json": {
+          "name": "Second item",
+          "code": 2
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Captura Texto": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Code1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Saludo Whatsapp": {
+      "main": [
+        [
+          {
+            "node": "Envío Imagen Producto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI CONVERSACIÓN",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI CONVERSACIÓN",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI CONVERSACIÓN",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI CONVERSACIÓN",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI CONVERSACIÓN",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI CONVERSACIÓN": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "IA INTENCIÓN CLIENTE",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IA INTENCIÓN CLIENTE": {
+      "main": [
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code1": {
+      "main": [
+        [
+          {
+            "node": "SALUDO INICIAL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Audio/text",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory2": {
+      "ai_memory": [
+        [
+          {
+            "node": "SALUDO INICIAL",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SALUDO INICIAL": {
+      "main": [
+        [
+          {
+            "node": "Saludo Whatsapp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Capturar Audio": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WHATSAPP": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory3": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI CONVERSACIÓN",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "IA INTENCIÓN CLIENTE",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "SALUDO INICIAL",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model4": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI CONVERSACIÓN",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet": {
+      "main": [
+        []
+      ]
+    },
+    "Send a message1": {
+      "main": [
+        []
+      ]
+    },
+    "Groq Chat Model5": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "ReportesSemanales",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory4": {
+      "ai_memory": [
+        [
+          {
+            "node": "ReportesSemanales",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "ReportesSemanales",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "clean data": {
+      "main": [
+        [
+          {
+            "node": "write message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "write message": {
+      "main": [
+        [
+          {
+            "node": "write html",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "write html": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ReportesSemanales": {
+      "main": [
+        [
+          {
+            "node": "clean data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "ReportesSemanales",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Continuar Conversación",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Audio/text": {
+      "main": [
+        [
+          {
+            "node": "Captura Texto",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Capturar Audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory5": {
+      "ai_memory": [
+        [
+          {
+            "node": "IA INTENCIÓN CLIENTE",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Audio": {
+      "main": [
+        [
+          {
+            "node": "send Audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false,
+    "timezone": "America/Lima"
+  },
+  "versionId": "3a778dc3-a446-4490-8303-95ec0bfb6703",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f6251af5b715eb8b99185fc023b2d33c97f287d3f68049c733d677b8858cd2a8"
+  },
+  "id": "WivxTQJNjnLfJtBh",
+  "tags": []
+}
